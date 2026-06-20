@@ -11,19 +11,59 @@
 </head>
 
 <body>
-    <h2>Emoji's AI</h2>
-    <span>Neural Net Representation</span>
-    <div id="app"></div>
-    <p id="answer"></p>
-    <form id="input" action="#">    
-        <label for="query">Write your prompt:</label>
-        <textarea name="query" id="query" cols="30" rows="10"></textarea>
-        <button type="submit">Run</button>
-    </form>
-    <br>
-    <span>*Seperate your text into multiple prompts by putting a dot followed by 1 space ('. ')</span>
-    <span>**Open browser's console before running for stats</span>
+    <header class="page-header">
+        <h1>Emoji AI</h1>
+        <p class="subtitle">Type a sentence — a tiny trained neural network guesses your mood emoji.</p>
+    </header>
 
+    <main class="layout">
+        <section class="panel input-panel">
+            <div class="example-chips" aria-label="Example prompts">
+                <span class="example-chips__heading">Try one:</span>
+                <button type="button" class="chip" data-text="I love you" style="--chip-accent: var(--color-love)">💕 I love you</button>
+                <button type="button" class="chip" data-text="Can't stop smiling" style="--chip-accent: var(--color-happy)">😁 Can't stop smiling</button>
+                <button type="button" class="chip" data-text="Let's celebrate!" style="--chip-accent: var(--color-party)">🥳 Let's celebrate!</button>
+                <button type="button" class="chip" data-text="This makes me mad" style="--chip-accent: var(--color-angry)">😡 This makes me mad</button>
+                <button type="button" class="chip" data-text="Feeling so silly" style="--chip-accent: var(--color-silly)">🤪 Feeling so silly</button>
+            </div>
+
+            <form id="input" class="predict-form" action="#">
+                <label for="query">Write your prompt:</label>
+                <textarea name="query" id="query" rows="6" placeholder="I love you. So happy right now."></textarea>
+                <small class="hint">Separate multiple prompts with a period and a space ("<code>. </code>").</small>
+                <button type="submit" class="run-button">
+                    <span class="run-button__label">Run</span>
+                    <span class="run-button__spinner" aria-hidden="true"></span>
+                </button>
+            </form>
+        </section>
+
+        <section class="panel results-panel">
+            <h2 class="panel-title">Results</h2>
+            <div id="results" aria-live="polite" aria-label="Predictions"></div>
+            <p id="empty-state" class="empty-state">Your predictions will appear here.</p>
+        </section>
+    </main>
+
+    <details class="how-it-works">
+        <summary>How does this work?</summary>
+        <div class="how-it-works__body">
+            <p>
+                This is a small recurrent neural network (an LSTM) trained on example sentences for 5 moods.
+                It always predicts exactly one of the categories below — never a confidence score, since this
+                network architecture doesn't expose ranked probabilities the way a classifier would.
+            </p>
+            <div class="category-legend">
+                <span class="legend-chip" style="--chip-accent: var(--color-love)">💕 Love</span>
+                <span class="legend-chip" style="--chip-accent: var(--color-happy)">😁 Happy</span>
+                <span class="legend-chip" style="--chip-accent: var(--color-party)">🥳 Party</span>
+                <span class="legend-chip" style="--chip-accent: var(--color-angry)">😡 Angry</span>
+                <span class="legend-chip" style="--chip-accent: var(--color-silly)">🤪 Silly</span>
+            </div>
+            <p class="how-it-works__caption">Network structure (input → hidden layers → output):</p>
+            <div id="app"></div>
+        </div>
+    </details>
 </body>
 
 </html>
